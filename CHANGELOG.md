@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-09
+
+- fix(publicweb,backup,plugins): fix /compare client server_only_import, bump local backup restore tmpfs, rustfmt rust-sdk, and fix mcp npm audit
+- feat(whitelist): default off for new merchants with opt-in enable and payout key IP allowlist
+
 ## [1.12.1] - 2026-11-28
 
 - fix(mcp): offline CMS guides, token-file, origin, sign-in errors, pinned publisher

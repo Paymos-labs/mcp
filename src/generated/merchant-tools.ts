@@ -776,6 +776,16 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                 null
               ],
               "default": null
+            },
+            "allowed_ips": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "default": null
             }
           },
           "required": [
