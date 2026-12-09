@@ -97,7 +97,7 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
   },
   {
     "name": "merchant_archive_project",
-    "description": "Archive a merchant project.",
+    "description": "Delete a merchant project permanently from merchant views (retains historical records and balances).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -7332,55 +7332,6 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
           "required": [
             "currency",
             "network"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "input"
-      ]
-    }
-  },
-  {
-    "name": "merchant_restore_project",
-    "description": "Restore an archived merchant project.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "input": {
-          "type": "object",
-          "properties": {
-            "operation_id": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "project_id": {
-              "type": "string"
-            },
-            "merchant_id": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uuid",
-              "default": null
-            },
-            "environment": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "enum": [
-                "Production",
-                "Sandbox",
-                null
-              ],
-              "default": null
-            }
-          },
-          "required": [
-            "operation_id",
-            "project_id"
           ],
           "additionalProperties": false
         }

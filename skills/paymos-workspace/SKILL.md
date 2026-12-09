@@ -99,4 +99,4 @@ npx -y @paymos/mcp upload-file \
 - **11 payout networks only**: **NEAR** and **SUI** are **deposit-only** and cannot be withdrawn to (even if the whitelist is turned off).
 - **Whitelist opt-out boundary**: The whitelist is enabled by default; only the `Owner` can request turning it off through Paymos support with operator approval (and any active Production Payout `rk_` key must have a non-empty IP allowlist).
 - **Production AML & refunds of failed payouts**: Every Production withdrawal recipient address is screened fresh automatically before routing. If a payout fails or is cancelled before going on-chain, 100% of `amount + fee` returns to the available balance.
-- **Reversibility note**: Archiving a **project** is reversible (`merchant_restore_project`); archiving a **widget price** (`merchant_archive_widget_price`) is permanent.
+- **Irreversibility note**: Deleting a **project** (`merchant_archive_project`) and archiving a **widget price** (`merchant_archive_widget_price`) are both permanent from merchant views and cannot be restored. Historical payments, balances, and reports are preserved.

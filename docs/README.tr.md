@@ -4,7 +4,7 @@
 
 [![Paymos MCP server](https://glama.ai/mcp/servers/Paymos-labs/mcp/badge)](https://glama.ai/mcp/servers/Paymos-labs/mcp)
 
-Resmi Paymos MCP sunucusu ve çoklu yapay zeka eklenti paketi: Paymos'u `Paymos-labs/mcp` üzerinden uzak Streamable HTTP OAuth 2.1 ile Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor veya herhangi bir Agent Skills istemcisine doğrudan kurun (`188` satıcı çalışma alanı ve Sandbox aracı, yerel Node.js gerekmez) — ya da çevrimdışı dokümantasyon, entegrasyon danışmanı, `.env`/dosya yardımcıları (`connect` modunda toplam `191` araç) veya anahtar tabanlı Yerel Sandbox (`--sandbox`) için yerel `@paymos/mcp` CLI/stdio köprüsünü çalıştırın.
+Resmi Paymos MCP sunucusu ve çoklu yapay zeka eklenti paketi: Paymos'u `Paymos-labs/mcp` üzerinden uzak Streamable HTTP OAuth 2.1 ile Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor veya herhangi bir Agent Skills istemcisine doğrudan kurun (`187` satıcı çalışma alanı ve Sandbox aracı, yerel Node.js gerekmez) — ya da çevrimdışı dokümantasyon, entegrasyon danışmanı, `.env`/dosya yardımcıları (`connect` modunda toplam `190` araç) veya anahtar tabanlı Yerel Sandbox (`--sandbox`) için yerel `@paymos/mcp` CLI/stdio köprüsünü çalıştırın.
 
 [![İzle: 10 Dakikada Paymos API Hızlı Başlangıç — Sandbox'tan İmzalı Webhook'lara](https://i.ytimg.com/vi/aHQfHszuRBo/maxresdefault.jpg)](https://www.youtube.com/watch?v=aHQfHszuRBo)
 
@@ -12,7 +12,7 @@ Resmi Paymos MCP sunucusu ve çoklu yapay zeka eklenti paketi: Paymos'u `Paymos-
 
 ## Yapay zeka eklentisi olarak kurulum (önerilen — Node.js gerekmez)
 
-Yerleşik eklentiler otomatik OAuth 2.1 PKCE + Dinamik İstemci Kaydı ile doğrudan `https://app.paymos.io/connect/merchant-mcp` adresine bağlanır (`188` çalışma alanı ve Sandbox aracı) ve 4 platformlar arası Paymos Agent Skills becerisi ile güvenlik kurallarını birlikte sunar:
+Yerleşik eklentiler otomatik OAuth 2.1 PKCE + Dinamik İstemci Kaydı ile doğrudan `https://app.paymos.io/connect/merchant-mcp` adresine bağlanır (`187` çalışma alanı ve Sandbox aracı) ve 4 platformlar arası Paymos Agent Skills becerisi ile güvenlik kurallarını birlikte sunar:
 
 | İstemci | Kurulum komutu | Notlar |
 |---|---|---|
@@ -106,7 +106,7 @@ Ayrıca doğrudan `npx -y @paymos/mcp auth` çalıştırarak tarayıcı OAuth il
 
 Yapılandırılan istemciler `npx -y @paymos/mcp connect` komutunu başlatır (Windows'ta `cmd /d /c npx -y @paymos/mcp connect`). `connect`:
 
-- `initialize` aşamasında `instructions` gönderir, `resources/list` ve `resources/read` çağrılarında `30` derlenmiş `paymos://docs/*` sayfasının tamamını yerelden sunar ve `tools/list` üzerinde `191` aracı (`3` yerel çevrimdışı araç + `188` satıcı hesabı ve Sandbox aracı) IDE başlangıcını bloke etmeden yayınlar.
+- `initialize` aşamasında `instructions` gönderir, `resources/list` ve `resources/read` çağrılarında `30` derlenmiş `paymos://docs/*` sayfasının tamamını yerelden sunar ve `tools/list` üzerinde `190` aracı (`3` yerel çevrimdışı araç + `187` satıcı hesabı ve Sandbox aracı) IDE başlangıcını bloke etmeden yayınlar.
 - `paymos_auth_status`, `recommend_payment_integration` ve `verify_webhook_signature` araçlarını ağ çağrısı veya tarayıcı penceresi olmadan %100 yerelde çalıştırır.
 - Geçerli bir oturum yokken bir hesap veya Sandbox API aracı (`get_connection_status`, `merchant_*`, `playground_*`) çağrıldığında tarayıcı OAuth PKCE `S256` akışını yalnızca ihtiyaç anında tetikler ve süresi dolmuş erişim belirteçlerini şeffaf biçimde yeniler.
 
@@ -282,7 +282,7 @@ OpenCode tek bir dizi kullanır: `"command": ["cmd", "/d", "/c", "npx", "-y", "@
 
 ## Araçlar
 
-### `connect` içindeki yerel çevrimdışı araçlar (`3` çevrimdışı + `188` satıcı aracı = toplam `191`)
+### `connect` içindeki yerel çevrimdışı araçlar (`3` çevrimdışı + `187` satıcı aracı = toplam `190`)
 
 | Araç | Amaç |
 |---|---|
@@ -290,7 +290,7 @@ OpenCode tek bir dizi kullanır: `"command": ["cmd", "/d", "/c", "npx", "-y", "@
 | `recommend_payment_integration` | `cms_plugin` (15 resmi CMS eklentisi), `checkout_widget`, `pos_terminal`, `order_checkout`, `repeat_deposits`, `both` ve `unsure` seçeneklerinin yanı sıra SDK'ları, desteklenen ağları/varlıkları ve webhook kurallarını kapsayan çevrimdışı entegrasyon danışmanı |
 | `verify_webhook_signature` | `@paymos/sdk` kullanarak ham webhook gövdesine karşı `X-Webhook-Signature` başlığını yerelde doğrular (çift `v1=` anahtar rotasyonunu destekler; `secret` veya `PAYMOS_WEBHOOK_SECRET` kullanır) |
 
-Oturum açıldığında (veya ilk çağrıda gecikmeli OAuth sonrası) `connect` ayrıca `188` satıcı hesabı ve Sandbox aracını (`get_connection_status`, `merchant_*`, `playground_*`) sunar.
+Oturum açıldığında (veya ilk çağrıda gecikmeli OAuth sonrası) `connect` ayrıca `187` satıcı hesabı ve Sandbox aracını (`get_connection_status`, `merchant_*`, `playground_*`) sunar.
 
 ### Yerel Sandbox (`--sandbox`) araçları (toplam `15`)
 
@@ -352,8 +352,8 @@ Paymos, gelen ödemeler için **13 ana ağda** (`TRC20, ERC20, BEP20, POLYGON, A
 ### Bir yapay zeka ajanı gerçek fonları transfer edebilir veya çekim beyaz listelerini aşabilir mi?
 Hayır. Merchant MCP, kimliği doğrulanmış kullanıcının tam Paymos rolünü (`Owner`, `Admin`, `Finance`, `Developer`, `Custom`) uygular. Hassas Üretim işlemleri, açık insan onayı için yönetim paneline yönlendiren bir `continue_url` ile `user_action_required` döndürür ve çekim adresi beyaz listesi varsayılan olarak etkindir ve yalnızca panelden yönetilir.
 
-### 188 uzak araç ile 191 CLI aracı arasındaki fark nedir?
-Doğrudan uzak HTTP bağlantıları (`https://app.paymos.io/connect/merchant-mcp`) sunucuda **188** çalışma alanı ve Sandbox aracı (`162` `merchant_*`, `25` `playground_*` ve `get_connection_status`) sunar. Yerel `@paymos/mcp connect` stdio sarmalayıcısını çalıştırmak buna **3** ağsız çevrimdışı yardımcı (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) ve `30` derlenmiş `paymos://docs/*` sayfası ekleyerek toplamı **191** araca çıkarır.
+### 187 uzak araç ile 190 CLI aracı arasındaki fark nedir?
+Doğrudan uzak HTTP bağlantıları (`https://app.paymos.io/connect/merchant-mcp`) sunucuda **187** çalışma alanı ve Sandbox aracı (`161` `merchant_*`, `25` `playground_*` ve `get_connection_status`) sunar. Yerel `@paymos/mcp connect` stdio sarmalayıcısını çalıştırmak buna **3** ağsız çevrimdışı yardımcı (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) ve `30` derlenmiş `paymos://docs/*` sayfası ekleyerek toplamı **190** araca çıkarır.
 
 Tam dokümantasyon: [Paymos MCP ve Yapay Zeka Ajanları Kılavuzu](https://paymos.io/tr/docs/mcp) · [AI Agents Ürün Sayfası](https://paymos.io/tr/product/ai-agents)
 

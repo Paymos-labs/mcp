@@ -98,12 +98,12 @@ afterEach(() => {
 });
 
 describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout: 25_000 } : {}, () => {
-  it("keeps exact 188-tool deep parity between MERCHANT_TOOLS and committed catalog JSON", () => {
+  it("keeps exact 187-tool deep parity between MERCHANT_TOOLS and committed catalog JSON", () => {
     const here = dirname(fileURLToPath(import.meta.url));
     const catalogPath = resolve(here, "..", "scripts", "merchant-tools-catalog.json");
     const committed = JSON.parse(readFileSync(catalogPath, "utf8")) as unknown[];
-    expect(committed).toHaveLength(188);
-    expect(MERCHANT_TOOLS).toHaveLength(188);
+    expect(committed).toHaveLength(187);
+    expect(MERCHANT_TOOLS).toHaveLength(187);
     expect(MERCHANT_TOOLS).toEqual(committed);
   });
 
@@ -120,7 +120,7 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
     }
   });
 
-  it("serves startup RPC, instructions, 30 doc resources, and 191 tools locally pre-login without network or browser", async () => {
+  it("serves startup RPC, instructions, 30 doc resources, and 190 tools locally pre-login without network or browser", async () => {
     const tokenFile = makeTempTokenFile();
     const io = createPipeSession();
     const fetchMock = vi.fn<typeof fetch>();
@@ -176,8 +176,8 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
     expect(responses[3]).toEqual({ jsonrpc: "2.0", id: 4, result: { resourceTemplates: [] } });
     expect(responses[4]).toEqual({ jsonrpc: "2.0", id: 5, result: { prompts: [] } });
     const toolsResult = responses[5]!.result as { tools: unknown[] };
-    expect(MERCHANT_TOOLS).toHaveLength(188);
-    expect(toolsResult.tools).toHaveLength(191);
+    expect(MERCHANT_TOOLS).toHaveLength(187);
+    expect(toolsResult.tools).toHaveLength(190);
     expect(toolsResult.tools).toEqual([...LOCAL_CONNECT_TOOLS, ...MERCHANT_TOOLS]);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(openBrowser).not.toHaveBeenCalled();
@@ -200,7 +200,7 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
       },
     });
 
-    // 1. Remote returns 401 on tools/list -> silent fallback to 191 tools, no browser.
+    // 1. Remote returns 401 on tools/list -> silent fallback to 190 tools, no browser.
     const io401 = createPipeSession();
     const openBrowser = vi.fn();
     const fetch401 = mockAuthFetch(origin, `${origin}/`, () => new Response("Unauthorized", { status: 401 }));
@@ -216,7 +216,7 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
     const [resp401] = await io401.readResponses(1);
     io401.stdin.end();
     await expect(run401).resolves.toBe(0);
-    expect((resp401!.result as { tools: unknown[] }).tools).toHaveLength(191);
+    expect((resp401!.result as { tools: unknown[] }).tools).toHaveLength(190);
     expect(openBrowser).not.toHaveBeenCalled();
 
     // 2. Remote times out on tools/list -> silent fallback within bounded timeout, no browser.
@@ -239,7 +239,7 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
     const [respTimeout] = await ioTimeout.readResponses(1);
     ioTimeout.stdin.end();
     await expect(runTimeout).resolves.toBe(0);
-    expect((respTimeout!.result as { tools: unknown[] }).tools).toHaveLength(191);
+    expect((respTimeout!.result as { tools: unknown[] }).tools).toHaveLength(190);
     expect(openBrowser).not.toHaveBeenCalled();
 
     // 3. Remote returns 200 live tools list -> local tools prepended & deduplicated by name.
@@ -273,7 +273,7 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
       { name: "live_tool", description: "Live", inputSchema: { type: "object" } },
     ]);
 
-    // 4. Remote returns full 188-tool catalog -> total is 191 with local tools first.
+    // 4. Remote returns full 187-tool catalog -> total is 190 with local tools first.
     const ioFull = createPipeSession();
     const fetchFull = mockAuthFetch(origin, `${origin}/`, () =>
       Response.json({ jsonrpc: "2.0", id: "l4", result: { tools: MERCHANT_TOOLS } }),
@@ -290,7 +290,7 @@ describe("connect stdio OAuth bridge", process.platform === "win32" ? { timeout:
     const [respFull] = await ioFull.readResponses(1);
     ioFull.stdin.end();
     await expect(runFull).resolves.toBe(0);
-    expect((respFull!.result as { tools: unknown[] }).tools).toHaveLength(191);
+    expect((respFull!.result as { tools: unknown[] }).tools).toHaveLength(190);
   });
 
   it("triggers lazy browser OAuth on tools/call, supports SSE and JSON, retries 401 once, and never leaks tokens", async () => {

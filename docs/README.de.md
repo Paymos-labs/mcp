@@ -4,7 +4,7 @@
 
 [![Paymos MCP server](https://glama.ai/mcp/servers/Paymos-labs/mcp/badge)](https://glama.ai/mcp/servers/Paymos-labs/mcp)
 
-Offizieller Paymos-MCP-Server und Multi-KI-Plugin-Wrapper: Installieren Sie Paymos nativ in Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor oder jedem Agent-Skills-Client aus `Paymos-labs/mcp` über Remote-Streamable-HTTP mit OAuth 2.1 (`188` Händler-Workspace- und Sandbox-Tools, kein lokales Node.js erforderlich) — oder nutzen Sie die lokale `@paymos/mcp` CLI-/stdio-Bridge für Offline-Dokumentation, Integrationsberatung, `.env`-/Datei-Helfer (`191` Tools insgesamt in `connect`) oder die schlüsselbasierte lokale Sandbox (`--sandbox`).
+Offizieller Paymos-MCP-Server und Multi-KI-Plugin-Wrapper: Installieren Sie Paymos nativ in Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor oder jedem Agent-Skills-Client aus `Paymos-labs/mcp` über Remote-Streamable-HTTP mit OAuth 2.1 (`187` Händler-Workspace- und Sandbox-Tools, kein lokales Node.js erforderlich) — oder nutzen Sie die lokale `@paymos/mcp` CLI-/stdio-Bridge für Offline-Dokumentation, Integrationsberatung, `.env`-/Datei-Helfer (`190` Tools insgesamt in `connect`) oder die schlüsselbasierte lokale Sandbox (`--sandbox`).
 
 [![Video ansehen: Paymos-API-Schnellstart in 10 Minuten — Von der Sandbox bis zu signierten Webhooks](https://i.ytimg.com/vi/aHQfHszuRBo/maxresdefault.jpg)](https://www.youtube.com/watch?v=aHQfHszuRBo)
 
@@ -12,7 +12,7 @@ Offizieller Paymos-MCP-Server und Multi-KI-Plugin-Wrapper: Installieren Sie Paym
 
 ## Als KI-Plugin installieren (empfohlen — kein Node.js erforderlich)
 
-Native Plugins verbinden sich direkt mit `https://app.paymos.io/connect/merchant-mcp` per automatischem OAuth 2.1 PKCE + Dynamic Client Registration (`188` Workspace- & Sandbox-Tools) und liefern 4 plattformübergreifende Paymos Agent Skills inklusive Schutzregeln mit:
+Native Plugins verbinden sich direkt mit `https://app.paymos.io/connect/merchant-mcp` per automatischem OAuth 2.1 PKCE + Dynamic Client Registration (`187` Workspace- & Sandbox-Tools) und liefern 4 plattformübergreifende Paymos Agent Skills inklusive Schutzregeln mit:
 
 | Client | Installationsbefehl | Hinweise |
 |---|---|---|
@@ -106,7 +106,7 @@ Sie können außerdem direkt `npx -y @paymos/mcp auth` ausführen, um sich sofor
 
 Konfigurierte Clients starten `npx -y @paymos/mcp connect` (unter Windows `cmd /d /c npx -y @paymos/mcp connect`). `connect`:
 
-- sendet `instructions` bei `initialize`, stellt alle `30` vorkompilierten `paymos://docs/*`-Seiten lokal bei `resources/list` und `resources/read` bereit und veröffentlicht `191` Tools (`3` lokale Offline-Tools + `188` Händlerkonto- und Sandbox-Tools) bei `tools/list`, ohne den Start der IDE zu blockieren;
+- sendet `instructions` bei `initialize`, stellt alle `30` vorkompilierten `paymos://docs/*`-Seiten lokal bei `resources/list` und `resources/read` bereit und veröffentlicht `190` Tools (`3` lokale Offline-Tools + `187` Händlerkonto- und Sandbox-Tools) bei `tools/list`, ohne den Start der IDE zu blockieren;
 - führt `paymos_auth_status`, `recommend_payment_integration` und `verify_webhook_signature` zu 100 % lokal ohne Netzwerkaufrufe und ohne Browser-Popups aus;
 - startet Browser-OAuth PKCE `S256` erst bei Bedarf, sobald ein Konto- oder Sandbox-API-Tool (`get_connection_status`, `merchant_*`, `playground_*`) ohne gültige Sitzung aufgerufen wird, und erneuert abgelaufene Zugriffstoken transparent im Hintergrund.
 
@@ -282,7 +282,7 @@ Im `--sandbox`-Modus liest der Server weiterhin direkt `PAYMOS_API_KEY_ID`, `PAY
 
 ## Tools
 
-### Lokale Offline-Tools in `connect` (`3` Offline-Tools + `188` Händler-Tools = `191` insgesamt)
+### Lokale Offline-Tools in `connect` (`3` Offline-Tools + `187` Händler-Tools = `190` insgesamt)
 
 | Tool | Zweck |
 |---|---|
@@ -290,7 +290,7 @@ Im `--sandbox`-Modus liest der Server weiterhin direkt `PAYMOS_API_KEY_ID`, `PAY
 | `recommend_payment_integration` | Offline-Integrationsberater für `cms_plugin` (15 offizielle CMS-Plugins), `checkout_widget`, `pos_terminal`, `order_checkout`, `repeat_deposits`, `both` und `unsure`, inkl. SDKs, unterstützter Netzwerke/Assets und Webhook-Regeln |
 | `verify_webhook_signature` | Prüft `X-Webhook-Signature` lokal gegen den Raw-Webhook-Body mittels `@paymos/sdk` (unterstützt Dual-`v1=`-Secret-Rotation; nutzt `secret` oder `PAYMOS_WEBHOOK_SECRET`) |
 
-Nach der Anmeldung (oder beim ersten Aufruf nach Lazy-OAuth) stellt `connect` zusätzlich `188` Händlerkonto- und Sandbox-Tools (`get_connection_status`, `merchant_*`, `playground_*`) bereit.
+Nach der Anmeldung (oder beim ersten Aufruf nach Lazy-OAuth) stellt `connect` zusätzlich `187` Händlerkonto- und Sandbox-Tools (`get_connection_status`, `merchant_*`, `playground_*`) bereit.
 
 ### Lokale Sandbox-Tools (`--sandbox`, insgesamt `15`)
 
@@ -352,8 +352,8 @@ Paymos unterstützt **5 Assets** — vier Stablecoins (**USDT, USDC, USD1, DAI**
 ### Kann ein KI-Agent echte Guthaben bewegen oder Auszahlungs-Whitelists umgehen?
 Nein. Merchant MCP setzt exakt die Paymos-Rolle des authentifizierten Benutzers durch (`Owner`, `Admin`, `Finance`, `Developer`, `Custom`). Sensible Produktionsaktionen geben `user_action_required` zusammen mit einer Dashboard-`continue_url` zur expliziten Bestätigung durch einen Menschen zurück, und die Whitelist für Auszahlungsadressen ist standardmäßig aktiv und wird ausschließlich im Dashboard verwaltet.
 
-### Was ist der Unterschied zwischen 188 Remote-Tools und 191 CLI-Tools?
-Direkte Remote-HTTP-Verbindungen (`https://app.paymos.io/connect/merchant-mcp`) stellen **188** serverseitige Workspace- und Sandbox-Tools bereit (`162` `merchant_*`, `25` `playground_*` und `get_connection_status`). Der lokale stdio-Wrapper `@paymos/mcp connect` ergänzt **3** netzwerkfreie Offline-Helfer (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) sowie `30` kompilierte `paymos://docs/*`-Seiten — insgesamt **191** Tools.
+### Was ist der Unterschied zwischen 187 Remote-Tools und 190 CLI-Tools?
+Direkte Remote-HTTP-Verbindungen (`https://app.paymos.io/connect/merchant-mcp`) stellen **187** serverseitige Workspace- und Sandbox-Tools bereit (`161` `merchant_*`, `25` `playground_*` und `get_connection_status`). Der lokale stdio-Wrapper `@paymos/mcp connect` ergänzt **3** netzwerkfreie Offline-Helfer (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) sowie `30` kompilierte `paymos://docs/*`-Seiten — insgesamt **190** Tools.
 
 Vollständige Dokumentation: [Paymos MCP & KI-Agenten-Leitfaden](https://paymos.io/de/docs/mcp) · [Produktseite AI Agents](https://paymos.io/de/product/ai-agents)
 

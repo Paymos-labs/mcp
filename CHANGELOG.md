@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-09
+
+- feat(projects): make project archiving permanent deletion across merchant UI, search, MCP, and docs
+
 ## [1.13.0] - 2026-12-09
 
 - fix(publicweb,backup,plugins): fix /compare client server_only_import, bump local backup restore tmpfs, rustfmt rust-sdk, and fix mcp npm audit

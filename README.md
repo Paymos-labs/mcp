@@ -4,7 +4,7 @@
 
 [![Paymos MCP server](https://glama.ai/mcp/servers/Paymos-labs/mcp/badge)](https://glama.ai/mcp/servers/Paymos-labs/mcp)
 
-Official Paymos MCP server and multi-AI plugin wrapper: install Paymos natively into Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor, or any Agent Skills client from `Paymos-labs/mcp` over remote Streamable HTTP OAuth 2.1 (`188` merchant workspace and Sandbox tools, no local Node.js required) — or run the local `@paymos/mcp` CLI/stdio bridge for offline docs, integration advisor, `.env`/file helpers (`191` tools total in `connect`), or key-based Local Sandbox (`--sandbox`).
+Official Paymos MCP server and multi-AI plugin wrapper: install Paymos natively into Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor, or any Agent Skills client from `Paymos-labs/mcp` over remote Streamable HTTP OAuth 2.1 (`187` merchant workspace and Sandbox tools, no local Node.js required) — or run the local `@paymos/mcp` CLI/stdio bridge for offline docs, integration advisor, `.env`/file helpers (`190` tools total in `connect`), or key-based Local Sandbox (`--sandbox`).
 
 [![Watch: Paymos API Quickstart in 10 Minutes — Sandbox to Signed Webhooks](https://i.ytimg.com/vi/aHQfHszuRBo/maxresdefault.jpg)](https://www.youtube.com/watch?v=aHQfHszuRBo)
 
@@ -12,7 +12,7 @@ Official Paymos MCP server and multi-AI plugin wrapper: install Paymos natively 
 
 ## Install as an AI plugin (recommended — no Node.js required)
 
-Native plugins connect directly to `https://app.paymos.io/connect/merchant-mcp` with automatic OAuth 2.1 PKCE + Dynamic Client Registration (`188` workspace & Sandbox tools) and bundle 4 cross-platform Paymos Agent Skills plus guardrails:
+Native plugins connect directly to `https://app.paymos.io/connect/merchant-mcp` with automatic OAuth 2.1 PKCE + Dynamic Client Registration (`187` workspace & Sandbox tools) and bundle 4 cross-platform Paymos Agent Skills plus guardrails:
 
 | Client | Install command | Notes |
 |---|---|---|
@@ -106,7 +106,7 @@ You can also run `npx -y @paymos/mcp auth` directly to sign in immediately via b
 
 Configured clients launch `npx -y @paymos/mcp connect` (or `cmd /d /c npx -y @paymos/mcp connect` on Windows). `connect`:
 
-- Sends `instructions` on `initialize`, serves all `30` compiled `paymos://docs/*` pages locally on `resources/list` and `resources/read`, and exposes `191` tools (`3` local offline tools + `188` merchant account and Sandbox tools) on `tools/list` without blocking IDE startup.
+- Sends `instructions` on `initialize`, serves all `30` compiled `paymos://docs/*` pages locally on `resources/list` and `resources/read`, and exposes `190` tools (`3` local offline tools + `187` merchant account and Sandbox tools) on `tools/list` without blocking IDE startup.
 - Executes `paymos_auth_status`, `recommend_payment_integration`, and `verify_webhook_signature` 100% locally with zero network calls and zero browser popups.
 - Triggers browser OAuth PKCE `S256` lazily only when calling an account or Sandbox API tool (`get_connection_status`, `merchant_*`, `playground_*`) without a valid session, and transparently refreshes expired access tokens.
 
@@ -282,7 +282,7 @@ In `--sandbox` mode, the server still reads `PAYMOS_API_KEY_ID`, `PAYMOS_API_SEC
 
 ## Tools
 
-### Local offline tools in `connect` (`3` offline + `188` merchant tools = `191` total)
+### Local offline tools in `connect` (`3` offline + `187` merchant tools = `190` total)
 
 | Tool | Purpose |
 |---|---|
@@ -290,7 +290,7 @@ In `--sandbox` mode, the server still reads `PAYMOS_API_KEY_ID`, `PAYMOS_API_SEC
 | `recommend_payment_integration` | Offline integration advisor covering `cms_plugin` (15 official CMS plugins), `checkout_widget`, `pos_terminal`, `order_checkout`, `repeat_deposits`, `both`, and `unsure`, plus SDKs, supported networks/assets, and webhook rules |
 | `verify_webhook_signature` | Verify `X-Webhook-Signature` against the raw webhook body locally using `@paymos/sdk` (supports dual-`v1=` secret rotation; uses `secret` or `PAYMOS_WEBHOOK_SECRET`) |
 
-When signed in (or on first call after lazy OAuth), `connect` also exposes `188` merchant account and Sandbox tools (`get_connection_status`, `merchant_*`, `playground_*`).
+When signed in (or on first call after lazy OAuth), `connect` also exposes `187` merchant account and Sandbox tools (`get_connection_status`, `merchant_*`, `playground_*`).
 
 ### Local Sandbox (`--sandbox`) tools (`15` total)
 
@@ -352,8 +352,8 @@ Paymos supports **5 assets** — four stablecoins (**USDT, USDC, USD1, DAI**) an
 ### Can an AI agent move live funds or bypass payout whitelists?
 No. Merchant MCP enforces the authenticated user's exact Paymos role (`Owner`, `Admin`, `Finance`, `Developer`, `Custom`). Sensitive Production actions return `user_action_required` with a dashboard `continue_url` for explicit human step-up confirmation, and the withdrawal address whitelist is enabled by default and managed in the dashboard.
 
-### What is the difference between 188 remote tools and 191 CLI tools?
-Direct remote HTTP connections (`https://app.paymos.io/connect/merchant-mcp`) expose **188** server workspace and Sandbox tools (`162` `merchant_*`, `25` `playground_*`, and `get_connection_status`). Running the local `@paymos/mcp connect` stdio wrapper adds **3** zero-network offline helpers (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) plus `30` compiled `paymos://docs/*` pages, for **191** tools total.
+### What is the difference between 187 remote tools and 190 CLI tools?
+Direct remote HTTP connections (`https://app.paymos.io/connect/merchant-mcp`) expose **187** server workspace and Sandbox tools (`161` `merchant_*`, `25` `playground_*`, and `get_connection_status`). Running the local `@paymos/mcp connect` stdio wrapper adds **3** zero-network offline helpers (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) plus `30` compiled `paymos://docs/*` pages, for **190** tools total.
 
 Full documentation: [Paymos MCP & AI Agents Guide](https://paymos.io/docs/mcp) · [AI Agents Product Page](https://paymos.io/product/ai-agents)
 

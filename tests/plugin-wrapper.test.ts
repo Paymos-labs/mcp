@@ -126,7 +126,7 @@ describe("multi-AI plugin wrapper manifests & package contract (pw-01)", () => {
     expect(pkg.files).toEqual(["dist", "README.md", "LICENSE", "CHANGELOG.md"]);
     expect(typeof pkg.description).toBe("string");
     expect(pkg.description as string).toMatch(/multi-AI plugin wrapper/i);
-    expect(pkg.description as string).toContain("188");
+    expect(pkg.description as string).toContain("187");
   });
 
   it("root plugin.json obeys strict 9-key Antigravity & Agent Plugins 1.0 allowlist", () => {

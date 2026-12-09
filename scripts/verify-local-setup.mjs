@@ -98,7 +98,7 @@ try {
 assert.match(stderr, /sandbox session ready/);
 assert(!stderr.includes(secret) && !stderr.includes(webhookSecret));
 
-// Packed Merchant MCP bridge smoke (`connect` initialize + 30 docs + 191 tools + offline advisor/status without browser login).
+// Packed Merchant MCP bridge smoke (`connect` initialize + 30 docs + 190 tools + offline advisor/status without browser login).
 const connectTokenFile = join(temp, "oauth-private", "merchant-oauth.json");
 const connectEnv = { ...isolatedEnv };
 delete connectEnv.PAYMOS_API_KEY_ID;
@@ -136,13 +136,13 @@ try {
   assert((readDoc.contents[0]?.text ?? "").trim().length > 200);
 
   const listed = (await connectClient.listTools()).tools;
-  assert.equal(listed.length, 191);
+  assert.equal(listed.length, 190);
   assert.deepEqual(
     listed.slice(0, 3).map(t => t.name),
     ["paymos_auth_status", "recommend_payment_integration", "verify_webhook_signature"],
   );
   const catalog = JSON.parse(readFileSync(join(root, "scripts", "merchant-tools-catalog.json"), "utf8"));
-  assert.equal(catalog.length, 188);
+  assert.equal(catalog.length, 187);
   assert.deepEqual(
     listed.slice(3).map(t => ({ name: t.name, description: t.description ?? "", inputSchema: t.inputSchema })),
     catalog,
@@ -233,6 +233,6 @@ const zcodeConfig = JSON.parse(readFileSync(join(authHome, ".zcode", "cli", "con
 assert(zcodeConfig.mcp.servers.paymos);
 assert(JSON.stringify(zcodeConfig.mcp.servers.paymos).includes("connect"));
 
-console.log(JSON.stringify({ packageSmoke: "pass", tools: 15, merchantTools: 188, connectTools: 191, resources: 5, connectResources: 30, privateFile: true,
+console.log(JSON.stringify({ packageSmoke: "pass", tools: 15, merchantTools: 187, connectTools: 190, resources: 5, connectResources: 30, privateFile: true,
   installedBinSetup: "pass", installedBinSetupConnect: "pass", installedBinAuth: "pass", connectSmoke: "pass",
   configuredLauncher: "pass", repeat: "pass", help: "pass", signatureFromFile: "pass", networkTests: "not run" }));

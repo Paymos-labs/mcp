@@ -4,7 +4,7 @@
 
 [![Paymos MCP server](https://glama.ai/mcp/servers/Paymos-labs/mcp/badge)](https://glama.ai/mcp/servers/Paymos-labs/mcp)
 
-Paymos 官方 MCP 服务器及多平台 AI 插件封装：通过远程 Streamable HTTP OAuth 2.1 从 `Paymos-labs/mcp` 将 Paymos 原生安装到 Claude Code、OpenAI Codex、Antigravity、Gemini CLI、GitHub Copilot CLI、Cursor 或任意支持 Agent Skills 的客户端（提供 `188` 个商户工作区与沙盒 MCP 工具，无需本地 Node.js）；也可运行本地 `@paymos/mcp` CLI/stdio 桥接，获取离线文档、集成顾问、`.env`/文件辅助命令（`connect` 模式共 `191` 个工具）或基于 API 密钥的本地沙盒（`--sandbox`）。
+Paymos 官方 MCP 服务器及多平台 AI 插件封装：通过远程 Streamable HTTP OAuth 2.1 从 `Paymos-labs/mcp` 将 Paymos 原生安装到 Claude Code、OpenAI Codex、Antigravity、Gemini CLI、GitHub Copilot CLI、Cursor 或任意支持 Agent Skills 的客户端（提供 `187` 个商户工作区与沙盒 MCP 工具，无需本地 Node.js）；也可运行本地 `@paymos/mcp` CLI/stdio 桥接，获取离线文档、集成顾问、`.env`/文件辅助命令（`connect` 模式共 `190` 个工具）或基于 API 密钥的本地沙盒（`--sandbox`）。
 
 [![观看视频：10 分钟 Paymos API 快速入门 — 从沙盒到签名 Webhook](https://i.ytimg.com/vi/aHQfHszuRBo/maxresdefault.jpg)](https://www.youtube.com/watch?v=aHQfHszuRBo)
 
@@ -12,7 +12,7 @@ Paymos 官方 MCP 服务器及多平台 AI 插件封装：通过远程 Streamabl
 
 ## 以 AI 插件方式安装（推荐，无需 Node.js）
 
-原生插件直接连接 `https://app.paymos.io/connect/merchant-mcp`，自动完成 OAuth 2.1 PKCE 与动态客户端注册（`188` 个工作区与沙盒工具），并内置 4 项跨平台 Paymos Agent Skills 及安全护栏：
+原生插件直接连接 `https://app.paymos.io/connect/merchant-mcp`，自动完成 OAuth 2.1 PKCE 与动态客户端注册（`187` 个工作区与沙盒工具），并内置 4 项跨平台 Paymos Agent Skills 及安全护栏：
 
 | 客户端 | 安装命令 | 说明 |
 |---|---|---|
@@ -106,7 +106,7 @@ Kimi CLI 是一个独立的客户端，不同于 Kimi 模型本身。只要所�
 
 配置完成后，客户端会启动 `npx -y @paymos/mcp connect`（Windows 上为 `cmd /d /c npx -y @paymos/mcp connect`）。`connect` 的行为如下：
 
-- 在 `initialize` 时返回 `instructions`，在 `resources/list` 和 `resources/read` 时从本地提供全部 `30` 篇预编译 `paymos://docs/*` 文档，并在 `tools/list` 时暴露 `191` 个工具（`3` 个本地离线工具 + `188` 个商户账户与沙盒工具），不会阻塞 IDE 启动。
+- 在 `initialize` 时返回 `instructions`，在 `resources/list` 和 `resources/read` 时从本地提供全部 `30` 篇预编译 `paymos://docs/*` 文档，并在 `tools/list` 时暴露 `190` 个工具（`3` 个本地离线工具 + `187` 个商户账户与沙盒工具），不会阻塞 IDE 启动。
 - `paymos_auth_status`、`recommend_payment_integration` 和 `verify_webhook_signature` 100% 在本地执行，无网络请求、无浏览器弹窗。
 - 仅在调用账户或沙盒 API 工具（`get_connection_status`、`merchant_*`、`playground_*`）且当前无有效会话时，才按需触发浏览器 OAuth PKCE `S256` 登录，并自动透明刷新过期的访问令牌。
 
@@ -282,7 +282,7 @@ OpenCode 使用单个数组：`"command": ["cmd", "/d", "/c", "npx", "-y", "@pay
 
 ## MCP 工具列表
 
-### `connect` 模式中的本地离线工具（`3` 个离线工具 + `188` 个商户工具 = 共 `191` 个）
+### `connect` 模式中的本地离线工具（`3` 个离线工具 + `187` 个商户工具 = 共 `190` 个）
 
 | 工具 | 用途 |
 |---|---|
@@ -290,7 +290,7 @@ OpenCode 使用单个数组：`"command": ["cmd", "/d", "/c", "npx", "-y", "@pay
 | `recommend_payment_integration` | 离线集成选型顾问，涵盖 `cms_plugin`（15 款官方 CMS 插件）、`checkout_widget`、`pos_terminal`、`order_checkout`、`repeat_deposits`、`both` 和 `unsure`，并提供 SDK、支持的网络/资产与 Webhook 规则说明 |
 | `verify_webhook_signature` | 通过 `@paymos/sdk` 在本地对原始 Webhook 请求体校验 `X-Webhook-Signature`（支持双 `v1=` 密钥轮换；读取参数 `secret` 或 `PAYMOS_WEBHOOK_SECRET`） |
 
-完成登录后（或在首次调用触发延迟 OAuth 后），`connect` 还会暴露 `188` 个商户账户与沙盒工具（`get_connection_status`、`merchant_*`、`playground_*`）。
+完成登录后（或在首次调用触发延迟 OAuth 后），`connect` 还会暴露 `187` 个商户账户与沙盒工具（`get_connection_status`、`merchant_*`、`playground_*`）。
 
 ### 本地沙盒（`--sandbox`）工具（共 `15` 个）
 
@@ -352,8 +352,8 @@ Paymos 支持 **5 种资产**——4 种稳定币（**USDT、USDC、USD1、DAI**
 ### AI 代理能否擅自转移生产资金或绕过提现白名单？
 不能。Merchant MCP 严格执行已认证用户对应的 Paymos 角色权限（`Owner`、`Admin`、`Finance`、`Developer`、`Custom`）。敏感的生产环境操作会返回 `user_action_required` 以及控制台 `continue_url`，必须由人工完成二次确认；提现地址白名单默认开启，且仅能在控制台中管理。
 
-### 188 个远程工具与 191 个 CLI 工具有何区别？
-直连远程 HTTP 端点（`https://app.paymos.io/connect/merchant-mcp`）提供 **188** 个服务端工作区与沙盒工具（`162` 个 `merchant_*`、`25` 个 `playground_*` 以及 `get_connection_status`）。运行本地 `@paymos/mcp connect` stdio 包装器后，会额外增加 **3** 个零网络离线工具（`paymos_auth_status`、`recommend_payment_integration`、`verify_webhook_signature`）和 `30` 篇预编译 `paymos://docs/*` 文档，共计 **191** 个工具。
+### 187 个远程工具与 190 个 CLI 工具有何区别？
+直连远程 HTTP 端点（`https://app.paymos.io/connect/merchant-mcp`）提供 **187** 个服务端工作区与沙盒工具（`161` 个 `merchant_*`、`25` 个 `playground_*` 以及 `get_connection_status`）。运行本地 `@paymos/mcp connect` stdio 包装器后，会额外增加 **3** 个零网络离线工具（`paymos_auth_status`、`recommend_payment_integration`、`verify_webhook_signature`）和 `30` 篇预编译 `paymos://docs/*` 文档，共计 **190** 个工具。
 
 完整文档：[Paymos MCP 与 AI 代理指南](https://paymos.io/zh-hans/docs/mcp) · [AI 代理产品页](https://paymos.io/zh-hans/product/ai-agents)
 

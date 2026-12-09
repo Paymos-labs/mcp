@@ -4,7 +4,7 @@
 
 [![Paymos MCP server](https://glama.ai/mcp/servers/Paymos-labs/mcp/badge)](https://glama.ai/mcp/servers/Paymos-labs/mcp)
 
-Официальный MCP-сервер Paymos и мультиплатформенный AI-плагин. Подключается напрямую в Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor и любой клиент с поддержкой Agent Skills из `Paymos-labs/mcp` по удалённому Streamable HTTP OAuth 2.1 (`188` инструментов рабочего кабинета и песочницы, без локального Node.js) — либо работает как локальный CLI/stdio-мост `@paymos/mcp` с офлайн-документацией, советником по интеграции, утилитами для `.env` и файлов (`191` инструмент в режиме `connect`) и локальной песочницей по API-ключам (`--sandbox`).
+Официальный MCP-сервер Paymos и мультиплатформенный AI-плагин. Подключается напрямую в Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor и любой клиент с поддержкой Agent Skills из `Paymos-labs/mcp` по удалённому Streamable HTTP OAuth 2.1 (`187` инструментов рабочего кабинета и песочницы, без локального Node.js) — либо работает как локальный CLI/stdio-мост `@paymos/mcp` с офлайн-документацией, советником по интеграции, утилитами для `.env` и файлов (`190` инструментов в режиме `connect`) и локальной песочницей по API-ключам (`--sandbox`).
 
 [![Видео: быстрый старт с Paymos API за 10 минут — от песочницы до подписанных вебхуков](https://i.ytimg.com/vi/aHQfHszuRBo/maxresdefault.jpg)](https://www.youtube.com/watch?v=aHQfHszuRBo)
 
@@ -12,7 +12,7 @@
 
 ## Установка как AI-плагин (рекомендуется, без Node.js)
 
-Нативные плагины подключаются напрямую к `https://app.paymos.io/connect/merchant-mcp` через OAuth 2.1 PKCE и динамическую регистрацию клиента (`188` инструментов кабинета и песочницы), а вместе с ними ставят 4 кроссплатформенных скилла Paymos Agent Skills и защитные правила:
+Нативные плагины подключаются напрямую к `https://app.paymos.io/connect/merchant-mcp` через OAuth 2.1 PKCE и динамическую регистрацию клиента (`187` инструментов кабинета и песочницы), а вместе с ними ставят 4 кроссплатформенных скилла Paymos Agent Skills и защитные правила:
 
 | Клиент | Команда установки | Примечания |
 |---|---|---|
@@ -106,7 +106,7 @@ Kimi CLI — отдельный клиент, не путайте его с са
 
 Настроенные клиенты запускают `npx -y @paymos/mcp connect` (или `cmd /d /c npx -y @paymos/mcp connect` в Windows). Команда `connect`:
 
-- Передаёт `instructions` при `initialize`, отдаёт все `30` скомпилированных страниц `paymos://docs/*` локально на `resources/list` и `resources/read` и публикует `191` инструмент (`3` локальных офлайн-инструмента + `188` инструментов кабинета и песочницы) на `tools/list`, не задерживая запуск IDE.
+- Передаёт `instructions` при `initialize`, отдаёт все `30` скомпилированных страниц `paymos://docs/*` локально на `resources/list` и `resources/read` и публикует `190` инструментов (`3` локальных офлайн-инструмента + `187` инструментов кабинета и песочницы) на `tools/list`, не задерживая запуск IDE.
 - Выполняет `paymos_auth_status`, `recommend_payment_integration` и `verify_webhook_signature` полностью локально — без сетевых запросов и открытия браузера.
 - Запускает OAuth PKCE `S256` в браузере отложенно — только когда вызван инструмент кабинета или API песочницы (`get_connection_status`, `merchant_*`, `playground_*`) без действующей сессии, и незаметно обновляет истёкшие access-токены.
 
@@ -282,7 +282,7 @@ Zed настраивается вручную — адаптера для нег
 
 ## Инструменты
 
-### Локальные офлайн-инструменты в `connect` (`3` офлайн + `188` инструментов кабинета = `191` всего)
+### Локальные офлайн-инструменты в `connect` (`3` офлайн + `187` инструментов кабинета = `190` всего)
 
 | Инструмент | Назначение |
 |---|---|
@@ -290,7 +290,7 @@ Zed настраивается вручную — адаптера для нег
 | `recommend_payment_integration` | Офлайн-советник по выбору интеграции: `cms_plugin` (15 официальных CMS-плагинов), `checkout_widget`, `pos_terminal`, `order_checkout`, `repeat_deposits`, `both` и `unsure`, плюс SDK, поддерживаемые сети/активы и правила вебхуков |
 | `verify_webhook_signature` | Проверяет `X-Webhook-Signature` по сырому телу вебхука локально через `@paymos/sdk` (поддерживает ротацию с двумя `v1=`; берёт `secret` или `PAYMOS_WEBHOOK_SECRET`) |
 
-После входа (или при первом вызове через отложенный OAuth) в `connect` открываются ещё `188` инструментов кабинета мерчанта и песочницы (`get_connection_status`, `merchant_*`, `playground_*`).
+После входа (или при первом вызове через отложенный OAuth) в `connect` открываются ещё `187` инструментов кабинета мерчанта и песочницы (`get_connection_status`, `merchant_*`, `playground_*`).
 
 ### Инструменты локальной песочницы (`--sandbox`, всего `15`)
 
@@ -352,8 +352,8 @@ Paymos работает с **5 активами** — четырьмя стей�
 ### Может ли AI-агент отправить реальные средства или обойти белый список адресов вывода?
 Нет. Merchant MCP строго соблюдает роль авторизованного пользователя в Paymos (`Owner`, `Admin`, `Finance`, `Developer`, `Custom`). Чувствительные действия в рабочем режиме возвращают `user_action_required` со ссылкой `continue_url` на дашборд для явного подтверждения человеком, а белый список адресов вывода включён по умолчанию и редактируется только в дашборде.
 
-### В чём разница между 188 удалёнными и 191 локальным CLI-инструментом?
-Прямое удалённое HTTP-подключение (`https://app.paymos.io/connect/merchant-mcp`) открывает **188** серверных инструментов кабинета и песочницы (`162` `merchant_*`, `25` `playground_*` и `get_connection_status`). Локальная stdio-обёртка `@paymos/mcp connect` добавляет к ним **3** офлайн-инструмента без сетевых запросов (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) и `30` скомпилированных страниц `paymos://docs/*` — итого **191** инструмент.
+### В чём разница между 187 удалёнными и 190 локальными CLI-инструментами?
+Прямое удалённое HTTP-подключение (`https://app.paymos.io/connect/merchant-mcp`) открывает **187** серверных инструментов кабинета и песочницы (`161` `merchant_*`, `25` `playground_*` и `get_connection_status`). Локальная stdio-обёртка `@paymos/mcp connect` добавляет к ним **3** офлайн-инструмента без сетевых запросов (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) и `30` скомпилированных страниц `paymos://docs/*` — итого **190** инструментов.
 
 Полная документация: [Руководство по Paymos MCP и AI-агентам](https://paymos.io/ru/docs/mcp) · [Страница продукта AI Agents](https://paymos.io/ru/product/ai-agents)
 
