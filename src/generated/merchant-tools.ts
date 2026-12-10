@@ -2057,7 +2057,8 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                   "InvoicePayment",
                   "ChannelDeposit",
                   "Refund",
-                  "Adjustment"
+                  "Adjustment",
+                  "TopUp"
                 ]
               },
               "default": null
@@ -5327,7 +5328,8 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                   "InvoicePayment",
                   "ChannelDeposit",
                   "Refund",
-                  "Adjustment"
+                  "Adjustment",
+                  "TopUp"
                 ]
               },
               "default": null
@@ -8326,7 +8328,8 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                 "WebhookEventDeliveryFailed",
                 "ProductUpdates",
                 "WithdrawalFailed",
-                "Invoices"
+                "Invoices",
+                "BalanceTopUp"
               ]
             },
             "enabled": {

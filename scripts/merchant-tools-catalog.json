@@ -2048,7 +2048,8 @@
                   "InvoicePayment",
                   "ChannelDeposit",
                   "Refund",
-                  "Adjustment"
+                  "Adjustment",
+                  "TopUp"
                 ]
               },
               "default": null
@@ -5318,7 +5319,8 @@
                   "InvoicePayment",
                   "ChannelDeposit",
                   "Refund",
-                  "Adjustment"
+                  "Adjustment",
+                  "TopUp"
                 ]
               },
               "default": null
@@ -8317,7 +8319,8 @@
                 "WebhookEventDeliveryFailed",
                 "ProductUpdates",
                 "WithdrawalFailed",
-                "Invoices"
+                "Invoices",
+                "BalanceTopUp"
               ]
             },
             "enabled": {

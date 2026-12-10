@@ -1,6 +1,6 @@
 {
   "source_repository": "Paymos-labs/paymos",
   "source_path": "plugins/mcp",
-  "source_commit": "3c4523bb442e7470034f787b18ba90ebab93a6c0",
-  "version": "1.14.0"
+  "source_commit": "ed14846048e9bfe614b424e36ed5a1928bb8c63e",
+  "version": "1.15.0"
 }

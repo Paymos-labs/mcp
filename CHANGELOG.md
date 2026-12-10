@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-10
+
+- feat(topups): implement merchant balance top-up (Release 1)
+
 ## [1.14.0] - 2026-12-09
 
 - feat(projects): make project archiving permanent deletion across merchant UI, search, MCP, and docs
