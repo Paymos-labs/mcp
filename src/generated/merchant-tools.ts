@@ -4850,7 +4850,7 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
   },
   {
     "name": "merchant_initialize_project_widget",
-    "description": "Initialize checkout appearance. The default form type is classic.",
+    "description": "Initialize checkout appearance. The default form type is classic. Supports allowed_origins (up to 10 origins, or legacy allowed_origin) and allow_open_amount.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -4898,6 +4898,23 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                 "allowed_origin": {
                   "type": [
                     "string",
+                    "null"
+                  ],
+                  "default": null
+                },
+                "allowed_origins": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": null
+                },
+                "allow_open_amount": {
+                  "type": [
+                    "boolean",
                     "null"
                   ],
                   "default": null
@@ -9367,7 +9384,7 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
   },
   {
     "name": "merchant_update_project_widget",
-    "description": "Update checkout appearance. Omit form_type to preserve the saved layout, allowed_origin to keep the saved origin (an empty value clears it) and is_active to keep the SDK switch.",
+    "description": "Update checkout appearance. Omit form_type to preserve the saved layout, allowed_origins and allowed_origin to keep saved origins (an empty allowed_origins array or empty allowed_origin clears them), allow_open_amount to keep the open-amount policy, and is_active to keep the SDK switch.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -9415,6 +9432,23 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                 "allowed_origin": {
                   "type": [
                     "string",
+                    "null"
+                  ],
+                  "default": null
+                },
+                "allowed_origins": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": null
+                },
+                "allow_open_amount": {
+                  "type": [
+                    "boolean",
                     "null"
                   ],
                   "default": null

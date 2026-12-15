@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.15.1] - 2026-12-15
+
+- fix(tests,mcp,docs): resolve 4 pre-existing CI test gate failures
+
 ## [1.15.0] - 2026-12-10
 
 - feat(topups): implement merchant balance top-up (Release 1)
