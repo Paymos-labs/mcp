@@ -55,9 +55,10 @@ Also test `playground_cancel_invoice` (API cancel on an unpaid invoice) and idem
   1. On a paid or overpaid Sandbox invoice, call `playground_create_refund` (`POST /v1/refunds`) with `invoice_id`, `mode: "full"` or `"overpayment"`, and `external_order_id` (amount and first-sender recipient are computed by the server).
   2. Call `playground_simulate_refund` (`POST /v1/sandbox/refunds/{id}/simulate`) with `completed`, `failed`, or `cancelled` and confirm via `playground_get_refund` / `playground_list_refunds`.
 - **Withdrawals**:
-  1. Check balances with `playground_get_balances`.
-  2. Create a Sandbox payout via `playground_create_withdrawal` (or `merchant_create_sandbox_withdrawal`) with unique `external_order_id` on one of the **11 withdrawal networks** (`NEAR` and `SUI` are deposit-only).
-  3. Test `playground_cancel_withdrawal` (while `created`) and `playground_simulate_withdrawal_completion` to observe `withdrawal.completed` / `is_final: true`.
+  1. Check balances with `playground_get_balances`, inspect live public catalog/rates via `playground_get_catalog` / `playground_get_rates`, and inspect project deposit methods or payout options via `playground_get_project_payment_methods` / `playground_get_withdrawal_options`.
+  2. Preview the exact recipient fee and blockers before creation via `playground_estimate_withdrawal` (`POST /v1/withdrawals/estimate`; Sandbox supports 4 fixed TRON/Solana warm/cold/blind marker addresses documented in `paymos://docs/testing-sandbox`).
+  3. Create a Sandbox payout via `playground_create_withdrawal` (or `merchant_create_sandbox_withdrawal`) with unique `external_order_id` and optional `max_fee` on one of the **11 withdrawal networks** (`NEAR` and `SUI` are deposit-only). Stablecoins (`USDT`, `USDC`, `DAI`, `USD1`) cap `amount` and `max_fee` at 6 decimal places even on 18-decimal networks; repeating `external_order_id` with identical normalized parameters returns `200` (`Idempotent-Replayed: true`), while conflicting parameters return `409 withdrawal_idempotency_conflict`.
+  4. Test `playground_cancel_withdrawal` (while `created`) and `playground_simulate_withdrawal_completion` to observe `withdrawal.completed` / `is_final: true`.
 
 ## 5. Webhook & Negative-Case Go-Live Checklist
 

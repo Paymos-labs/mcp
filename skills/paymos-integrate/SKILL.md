@@ -74,11 +74,17 @@ All 8 official SDKs follow the same conformance contract: HMAC-SHA256 signing (`
   - Withdrawal (`11`): same list **excluding `NEAR` and `SUI`**, which are **deposit-only**.
 - **45 fiat invoicing currencies**: FX rate locks at `confirm-payment`.
 - **Fees**: Standard `1.0%` incoming processing fee (floored/rounded down, pinned at invoice creation, `0–100%` pass-through via `customer_fee_percent`; high-volume merchants may qualify for `0.3%` on request). `0%` Paymos withdrawal commission—only the route's disclosed, subsidised network fee applies; failed or cancelled payouts return 100% of `amount + fee`.
-- **API keys, quotas & errors**:
-  - Separate Payment (`pk_`: invoices, payment channels, refunds) and Payout (`rk_`: withdrawals and balances) HMAC-SHA256 keys; max 1 active of each per environment.
-  - Pass every monetary amount as an exact decimal string, never a float.
+- **API keys, discovery, quotas & errors**:
+  - **Key separation**:
+    - Unauthenticated (`AllowAnonymous`): `GET /v1/time` and `GET /v1/catalog` (`Cache-Control: public, max-age=60`, weak `ETag` / `If-None-Match` → `304 Not Modified`).
+    - Any valid key (`pk_` or `rk_`): `GET /v1/rates`.
+    - Payment (`pk_`): invoices, payment channels, refunds, and `GET /v1/projects/{project_id}/payment-methods` (returns live deposit methods, minimums, `customer_fee_percent`, and `payment_window_seconds`).
+    - Payout (`rk_`): withdrawals, balances, `GET /v1/withdrawals/options`, and `POST /v1/withdrawals/estimate`.
+    - Max 1 active Payment key and 1 active Payout key per environment.
+  - **Decimal strings, 6dp stablecoin withdrawal precision & `max_fee`**: Pass every monetary amount as an exact decimal string, never a float. Stablecoin withdrawals (`USDT`, `USDC`, `USD1`, `DAI`) accept at most **6 decimal places** (`withdrawal_amount_precision: 6`) on `amount` and optional `max_fee`, even on 18-decimal networks (`XAUT` and refunds keep native token decimals). Pass optional `max_fee` on `POST /v1/withdrawals` to reject with `409 withdrawal_fee_exceeded` (`actual_fee`, `max_fee`) when the live fee exceeds your ceiling; conflicting retries on the same `external_order_id` return `409 withdrawal_idempotency_conflict` (`existing_withdrawal_id`, `conflicting_fields`).
+  - **Invoice payment window (`payment_window_seconds`)**: Configurable per invoice project (`15 min`–`24 h`, default `30 min`), readable from `GET /v1/projects/{project_id}/payment-methods`. Each invoice freezes its project's window at creation (not overridable per invoice on `POST /v1/invoices`).
   - Sync clock drift with unauthenticated `GET /v1/time` (`X-Request-Timestamp` allows 5 min past, 60 s future).
-  - Rate limits: `30 req/s` per merchant (`5 req/s` on `POST /v1/invoices`), returning `429` with `Retry-After: 1`.
+  - Rate limits: `30 req/s` per merchant (`5 req/s` on `POST /v1/invoices`, and `5 req/s` per Payout key on `POST /v1/withdrawals/estimate` in an isolated bucket that never blocks `POST /v1/withdrawals`), returning `429` with `Retry-After: 1`.
   - Errors use RFC 9457 `application/problem+json` with stable machine-readable `code`.
 - **What Paymos does NOT do**: no card processing, no bank off-ramps, no recurring/subscription auto-charges, no scheduled payouts, no marketplace split payments, no reusable multi-payer payment links, no WalletConnect, no native mobile SDKs, no custom checkout CNAME.
 

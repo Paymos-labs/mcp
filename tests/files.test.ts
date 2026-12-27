@@ -46,7 +46,7 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { force: true, recursive: true });
 });
 
-describe("paymos upload-file", () => {
+describe("paymos upload-file", process.platform === "win32" ? { timeout: 25_000 } : {}, () => {
   it("publishes the exact image descriptor and posts the same bytes once with proof headers", async () => {
     const f = fixture();
     writeFileSync(join(f.cwd, "image.png"), image);
@@ -118,7 +118,7 @@ describe("paymos upload-file", () => {
   });
 });
 
-describe("paymos download-file", () => {
+describe("paymos download-file", process.platform === "win32" ? { timeout: 25_000 } : {}, () => {
   it("streams a native CSV larger than 2 MiB to the prepared destination without using the server filename", async () => {
     const f = fixture();
     const filename = "report.csv";

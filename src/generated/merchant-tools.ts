@@ -1,10 +1,19 @@
 // GENERATED FILE — do not edit by hand. Regenerate with: npm run build:resources
 // Source: scripts/merchant-tools-catalog.json (compiled from IMerchantMcpToolModule).
 
+export interface MerchantToolAnnotations {
+  readonly title?: string;
+  readonly readOnlyHint?: boolean;
+  readonly destructiveHint?: boolean;
+  readonly idempotentHint?: boolean;
+  readonly openWorldHint?: boolean;
+}
+
 export interface MerchantToolDefinition {
   readonly name: string;
   readonly description: string;
   readonly inputSchema: Record<string, unknown>;
+  readonly annotations?: MerchantToolAnnotations;
 }
 
 export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
@@ -1277,6 +1286,12 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                   "additionalProperties": false
                 },
                 "max_concurrent_deposits_per_client": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "payment_window_seconds": {
                   "type": [
                     "integer",
                     "null"
@@ -9227,6 +9242,12 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
                     "null"
                   ]
                 },
+                "payment_window_seconds": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
                 "default_currency": {
                   "type": [
                     "string",
@@ -10250,6 +10271,13 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
             "external_order_id": {
               "type": "string"
             },
+            "max_fee": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            },
             "operation_id": {
               "type": "string",
               "format": "uuid"
@@ -10290,8 +10318,104 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
     }
   },
   {
+    "name": "playground_estimate_withdrawal",
+    "description": "Sandbox API POST /v1/withdrawals/estimate",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string"
+            },
+            "network": {
+              "type": "string"
+            },
+            "destination_address": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            },
+            "amount": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            },
+            "environment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Production",
+                "Sandbox",
+                null
+              ]
+            },
+            "merchant_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "currency",
+            "network"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input"
+      ]
+    }
+  },
+  {
     "name": "playground_get_balances",
     "description": "Sandbox API GET /v1/balances",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "environment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Production",
+                "Sandbox",
+                null
+              ]
+            },
+            "merchant_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input"
+      ]
+    }
+  },
+  {
+    "name": "playground_get_catalog",
+    "description": "Sandbox API GET /v1/catalog",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -10452,6 +10576,104 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
     }
   },
   {
+    "name": "playground_get_project_payment_methods",
+    "description": "Sandbox API GET /v1/projects/:project_id/payment-methods",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "environment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Production",
+                "Sandbox",
+                null
+              ]
+            },
+            "merchant_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input"
+      ]
+    }
+  },
+  {
+    "name": "playground_get_rates",
+    "description": "Sandbox API GET /v1/rates",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "default": null
+            },
+            "fiat": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "default": null
+            },
+            "environment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Production",
+                "Sandbox",
+                null
+              ]
+            },
+            "merchant_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input"
+      ]
+    }
+  },
+  {
     "name": "playground_get_refund",
     "description": "Sandbox API GET /v1/refunds/:withdrawal_id",
     "inputSchema": {
@@ -10563,6 +10785,42 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
           "required": [
             "withdrawal_id"
           ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "input"
+      ]
+    }
+  },
+  {
+    "name": "playground_get_withdrawal_options",
+    "description": "Sandbox API GET /v1/withdrawals/options",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "object",
+          "properties": {
+            "environment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Production",
+                "Sandbox",
+                null
+              ]
+            },
+            "merchant_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            }
+          },
           "additionalProperties": false
         }
       },

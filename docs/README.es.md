@@ -4,7 +4,7 @@
 
 [![Paymos MCP server](https://glama.ai/mcp/servers/Paymos-labs/mcp/badge)](https://glama.ai/mcp/servers/Paymos-labs/mcp)
 
-Servidor MCP oficial de Paymos y envoltorio de complementos multi-IA: instala Paymos de forma nativa en Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor o cualquier cliente compatible con Agent Skills desde `Paymos-labs/mcp` mediante Streamable HTTP OAuth 2.1 remoto (`187` herramientas de espacio de trabajo y Sandbox, sin necesidad de Node.js local), o ejecuta el puente local CLI/stdio `@paymos/mcp` para documentación sin conexión, asesor de integración, asistentes de `.env`/archivos (`190` herramientas en total en `connect`) o Sandbox local basado en claves (`--sandbox`).
+Servidor MCP oficial de Paymos y envoltorio de complementos multi-IA: instala Paymos de forma nativa en Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor o cualquier cliente compatible con Agent Skills desde `Paymos-labs/mcp` mediante Streamable HTTP OAuth 2.1 remoto (`192` herramientas de espacio de trabajo y Sandbox, sin necesidad de Node.js local), o ejecuta el puente local CLI/stdio `@paymos/mcp` para documentación sin conexión, asesor de integración, asistentes de `.env`/archivos (`195` herramientas en total en `connect`) o Sandbox local basado en claves (`--sandbox`).
 
 [![Ver vídeo: Inicio rápido de la API de Paymos en 10 minutos — Del Sandbox a los webhooks firmados](https://i.ytimg.com/vi/aHQfHszuRBo/maxresdefault.jpg)](https://www.youtube.com/watch?v=aHQfHszuRBo)
 
@@ -12,7 +12,7 @@ Servidor MCP oficial de Paymos y envoltorio de complementos multi-IA: instala Pa
 
 ## Instalar como complemento de IA (recomendado — sin Node.js)
 
-Los complementos nativos se conectan directamente a `https://app.paymos.io/connect/merchant-mcp` con OAuth 2.1 PKCE automático + Registro Dinámico de Clientes (`187` herramientas de espacio de trabajo y Sandbox) e incluyen 4 Agent Skills multiplataforma de Paymos junto con reglas de seguridad:
+Los complementos nativos se conectan directamente a `https://app.paymos.io/connect/merchant-mcp` con OAuth 2.1 PKCE automático + Registro Dinámico de Clientes (`192` herramientas de espacio de trabajo y Sandbox) e incluyen 4 Agent Skills multiplataforma de Paymos junto con reglas de seguridad:
 
 | Cliente | Comando de instalación | Notas |
 |---|---|---|
@@ -106,7 +106,7 @@ También puedes ejecutar `npx -y @paymos/mcp auth` directamente para iniciar ses
 
 Los clientes configurados inician `npx -y @paymos/mcp connect` (o `cmd /d /c npx -y @paymos/mcp connect` en Windows). `connect`:
 
-- Envía `instructions` en `initialize`, sirve localmente las `30` páginas compiladas `paymos://docs/*` ante `resources/list` y `resources/read`, y expone `190` herramientas (`3` herramientas locales sin conexión + `187` herramientas de cuenta comercial y Sandbox) en `tools/list` sin bloquear el arranque del IDE.
+- Envía `instructions` en `initialize`, sirve localmente las `30` páginas compiladas `paymos://docs/*` ante `resources/list` y `resources/read`, y expone `195` herramientas (`3` herramientas locales sin conexión + `192` herramientas de cuenta comercial y Sandbox) en `tools/list` sin bloquear el arranque del IDE.
 - Ejecuta `paymos_auth_status`, `recommend_payment_integration` y `verify_webhook_signature` 100 % en local, sin solicitudes de red ni ventanas emergentes del navegador.
 - Activa OAuth PKCE `S256` en el navegador de forma diferida solo al invocar una herramienta de API de cuenta o Sandbox (`get_connection_status`, `merchant_*`, `playground_*`) sin una sesión válida, y renueva de manera transparente los tokens de acceso caducados.
 
@@ -282,7 +282,7 @@ En el modo `--sandbox`, el servidor sigue leyendo directamente `PAYMOS_API_KEY_I
 
 ## Herramientas
 
-### Herramientas locales sin conexión en `connect` (`3` sin conexión + `187` herramientas comerciales = `190` en total)
+### Herramientas locales sin conexión en `connect` (`3` sin conexión + `192` herramientas comerciales = `195` en total)
 
 | Herramienta | Propósito |
 |---|---|
@@ -290,7 +290,7 @@ En el modo `--sandbox`, el servidor sigue leyendo directamente `PAYMOS_API_KEY_I
 | `recommend_payment_integration` | Asesor de integración sin conexión que cubre `cms_plugin` (15 complementos oficiales de CMS), `checkout_widget`, `pos_terminal`, `order_checkout`, `repeat_deposits`, `both` y `unsure`, además de SDKs, redes/activos admitidos y reglas de webhooks |
 | `verify_webhook_signature` | Verifica `X-Webhook-Signature` localmente frente al cuerpo sin procesar del webhook usando `@paymos/sdk` (admite rotación con doble `v1=`; utiliza `secret` o `PAYMOS_WEBHOOK_SECRET`) |
 
-Una vez iniciada la sesión (o en la primera llamada mediante OAuth diferido), `connect` también expone `187` herramientas de cuenta comercial y Sandbox (`get_connection_status`, `merchant_*`, `playground_*`).
+Una vez iniciada la sesión (o en la primera llamada mediante OAuth diferido), `connect` también expone `192` herramientas de cuenta comercial y Sandbox (`get_connection_status`, `merchant_*`, `playground_*`), incluidas las 5 herramientas de descubrimiento y estimación (`playground_get_catalog`, `playground_get_rates`, `playground_get_project_payment_methods`, `playground_get_withdrawal_options`, `playground_estimate_withdrawal`), el límite opcional `max_fee` en `playground_create_withdrawal` y `payment_window_seconds` por proyecto.
 
 ### Herramientas del Sandbox local (`--sandbox`, `15` en total)
 
@@ -350,10 +350,10 @@ Los complementos nativos de IA (Claude Code, OpenAI Codex, Cursor, Antigravity, 
 Paymos admite **5 activos** —cuatro stablecoins (**USDT, USDC, USD1, DAI**) y un activo respaldado por oro (**XAUT**)— en **13 redes mainnet** para pagos entrantes (`TRC20, ERC20, BEP20, POLYGON, ARBITRUM, OPTIMISM, BASE, TON, AVAX, SOL, NEAR, SUI, PLASMA`) y **11 redes** para retiros (`NEAR` y `Sui` son solo de depósito). La liquidación se mantiene en el activo aceptado con una tarifa estándar de **1.0%** en cobros entrantes y **0%** de comisión de Paymos en retiros (solo tarifas de red).
 
 ### ¿Puede un agente de IA mover fondos reales o saltarse las listas blancas de retiro?
-No. Merchant MCP aplica exactamente el rol de Paymos del usuario autenticado (`Owner`, `Admin`, `Finance`, `Developer`, `Custom`). Las acciones sensibles en Producción devuelven `user_action_required` con una `continue_url` del panel para confirmación humana explícita, y la lista blanca de direcciones de retiro está activada de forma predeterminada y se gestiona solo desde el panel.
+No. Merchant MCP aplica exactamente el rol de Paymos del usuario autenticado (`Owner`, `Admin`, `Finance`, `Developer`, `Custom`). Las acciones sensibles en Producción devuelven `user_action_required` con una `continue_url` del panel para confirmación humana explícita. La lista blanca de direcciones de retiro viene desactivada por defecto en cuentas nuevas (mientras siga desactivada, los retiros por API en vivo exigen lista de IP permitidas en la clave Payout `rk_live_*`); el `Owner` puede activarla cuando quiera en **Saldo** (y una vez activa, desactivarla requiere soporte con aprobación de un operador).
 
-### ¿Cuál es la diferencia entre las 187 herramientas remotas y las 190 herramientas CLI?
-Las conexiones HTTP remotas directas (`https://app.paymos.io/connect/merchant-mcp`) exponen **187** herramientas de espacio de trabajo y Sandbox en el servidor (`161` `merchant_*`, `25` `playground_*` y `get_connection_status`). Ejecutar el envoltorio stdio local `@paymos/mcp connect` suma **3** utilidades locales sin red (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) más `30` páginas compiladas `paymos://docs/*`, alcanzando **190** herramientas en total.
+### ¿Cuál es la diferencia entre las 192 herramientas remotas y las 195 herramientas CLI?
+Las conexiones HTTP remotas directas (`https://app.paymos.io/connect/merchant-mcp`) exponen **192** herramientas de espacio de trabajo y Sandbox en el servidor (`161` `merchant_*`, `30` `playground_*` y `get_connection_status`). Ejecutar el envoltorio stdio local `@paymos/mcp connect` suma **3** utilidades locales sin red (`paymos_auth_status`, `recommend_payment_integration`, `verify_webhook_signature`) más `30` páginas compiladas `paymos://docs/*`, alcanzando **195** herramientas en total.
 
 Documentación completa: [Guía de Paymos MCP y Agentes de IA](https://paymos.io/es/docs/mcp) · [Página de producto AI Agents](https://paymos.io/es/product/ai-agents)
 

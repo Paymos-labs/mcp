@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-27
+
+- feat(merchant-api): add discovery, rates, payout estimate/controls, project payment window, SDK/MCP/docs/Elsa parity
+
 ## [1.15.1] - 2026-12-15
 
 - fix(tests,mcp,docs): resolve 4 pre-existing CI test gate failures

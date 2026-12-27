@@ -116,7 +116,7 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { force: true, recursive: true });
 });
 
-describe("paymos install-secret", process.platform === "win32" ? { timeout: 15_000 } : {}, () => {
+describe("paymos install-secret", process.platform === "win32" ? { timeout: 25_000 } : {}, () => {
   it("prints only a public S256 challenge and keeps the verifier in the user profile", async () => {
     const f = fixture();
     const descriptor = await prepare(f);

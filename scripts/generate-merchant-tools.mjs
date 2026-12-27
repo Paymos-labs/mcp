@@ -57,21 +57,37 @@ const normalized = catalog.map((tool, index) => {
   if (tool.inputSchema === null || typeof tool.inputSchema !== "object" || Array.isArray(tool.inputSchema)) {
     fail(`tool "${tool.name}" must have an object inputSchema.`);
   }
-  return {
+  const entry = {
     name: tool.name,
     description: tool.description,
     inputSchema: tool.inputSchema,
   };
+  if (tool.annotations !== undefined) {
+    if (tool.annotations === null || typeof tool.annotations !== "object" || Array.isArray(tool.annotations)) {
+      fail(`tool "${tool.name}" must have an object annotations field when present.`);
+    }
+    entry.annotations = tool.annotations;
+  }
+  return entry;
 });
 
 const body = JSON.stringify(normalized, null, 2);
 const source = `// GENERATED FILE — do not edit by hand. Regenerate with: npm run build:resources
 // Source: scripts/merchant-tools-catalog.json (compiled from IMerchantMcpToolModule).
 
+export interface MerchantToolAnnotations {
+  readonly title?: string;
+  readonly readOnlyHint?: boolean;
+  readonly destructiveHint?: boolean;
+  readonly idempotentHint?: boolean;
+  readonly openWorldHint?: boolean;
+}
+
 export interface MerchantToolDefinition {
   readonly name: string;
   readonly description: string;
   readonly inputSchema: Record<string, unknown>;
+  readonly annotations?: MerchantToolAnnotations;
 }
 
 export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = ${body};
