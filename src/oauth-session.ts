@@ -105,8 +105,23 @@ const pendingBrowserLogins = new Map<string, PendingBrowserLogin>();
 // A background sign-in that failed after the user acted is explained once on the next call.
 const failedBrowserLogins = new Map<string, string>();
 
-function isLoopbackHost(hostname: string): boolean {
+const DNS_LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+function isHttpLoopbackHost(hostname: string): boolean {
   return hostname === "127.0.0.1" || hostname === "localhost";
+}
+
+function isHttpsLoopbackHost(hostname: string): boolean {
+  return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "[::1]";
+}
+
+function isTrustedPaymosHost(hostname: string): boolean {
+  if (hostname === "" || hostname.length > 253) return false;
+  if (hostname === "paymos.io") return true;
+  if (!hostname.endsWith(".paymos.io")) return false;
+  const subdomain = hostname.slice(0, -".paymos.io".length);
+  if (subdomain === "") return false;
+  return subdomain.split(".").every(label => DNS_LABEL_PATTERN.test(label));
 }
 
 export function validateOrigin(raw?: string): string {
@@ -118,17 +133,46 @@ export function validateOrigin(raw?: string): string {
   if (trimmed === "" || trimmed !== raw || /[\s\p{Cc}?#@\\]/u.test(raw)) {
     throw new OAuthSessionError("invalid_origin", "Origin contains disallowed characters or whitespace.");
   }
+  const schemeSep = trimmed.indexOf("://");
+  if (schemeSep <= 0) {
+    throw new OAuthSessionError("invalid_origin", "Origin must include an explicit :// scheme separator.");
+  }
+  const afterScheme = trimmed.slice(schemeSep + 3);
+  const slashIdx = afterScheme.indexOf("/");
+  if (slashIdx >= 0 && afterScheme.slice(slashIdx) !== "/") {
+    throw new OAuthSessionError("invalid_origin", "Origin must not contain credentials, path, query, or hash.");
+  }
+  const authority = slashIdx < 0 ? afterScheme : afterScheme.slice(0, slashIdx);
+  if (authority === "" || authority.includes("%")) {
+    throw new OAuthSessionError("invalid_origin", "Origin host is invalid.");
+  }
+  let rawHost: string;
+  if (authority.startsWith("[")) {
+    const closeBracket = authority.indexOf("]");
+    if (closeBracket < 0) {
+      throw new OAuthSessionError("invalid_origin", "Origin IPv6 host is invalid.");
+    }
+    rawHost = authority.slice(0, closeBracket + 1).toLowerCase();
+    const rest = authority.slice(closeBracket + 1);
+    if (rest !== "" && (!rest.startsWith(":") || !/^[1-9]\d*$/.test(rest.slice(1)))) {
+      throw new OAuthSessionError("invalid_origin", "Origin port is invalid.");
+    }
+  } else {
+    const colonIdx = authority.lastIndexOf(":");
+    if (colonIdx >= 0) {
+      rawHost = authority.slice(0, colonIdx).toLowerCase();
+      if (!/^[1-9]\d*$/.test(authority.slice(colonIdx + 1))) {
+        throw new OAuthSessionError("invalid_origin", "Origin port is invalid.");
+      }
+    } else {
+      rawHost = authority.toLowerCase();
+    }
+  }
   let parsed: URL;
   try {
     parsed = new URL(trimmed);
   } catch {
     throw new OAuthSessionError("invalid_origin", "Origin is not a valid URL.");
-  }
-  const schemeSep = trimmed.indexOf("://");
-  const authority = schemeSep >= 0 ? trimmed.slice(schemeSep + 3).split("/")[0] ?? "" : "";
-  const colonIdx = authority.lastIndexOf(":");
-  if (colonIdx >= 0 && /^0/.test(authority.slice(colonIdx + 1))) {
-    throw new OAuthSessionError("invalid_origin", "Origin port is invalid.");
   }
   if (parsed.username !== "" || parsed.password !== "" || parsed.search !== "" || parsed.hash !== ""
     || parsed.pathname !== "/" || parsed.origin === "null") {
@@ -138,15 +182,23 @@ export function validateOrigin(raw?: string): string {
     throw new OAuthSessionError("invalid_origin", "Origin port is invalid.");
   }
   if (parsed.protocol === "https:") {
-    if (parsed.hostname === "") throw new OAuthSessionError("invalid_origin", "Origin host is missing.");
-    return parsed.origin;
+    if (parsed.hostname === "" || rawHost !== parsed.hostname) {
+      throw new OAuthSessionError("invalid_origin", "Origin host is invalid.");
+    }
+    if (isTrustedPaymosHost(parsed.hostname) || isHttpsLoopbackHost(parsed.hostname)) {
+      return parsed.origin;
+    }
+    throw new OAuthSessionError(
+      "invalid_origin",
+      "HTTPS origin must be paymos.io, a *.paymos.io host, or loopback (127.0.0.1, localhost, [::1]).",
+    );
   }
-  if (parsed.protocol === "http:" && isLoopbackHost(parsed.hostname)) {
+  if (parsed.protocol === "http:" && rawHost === parsed.hostname && isHttpLoopbackHost(parsed.hostname)) {
     return parsed.origin;
   }
   throw new OAuthSessionError(
     "invalid_origin",
-    "Origin must use https:// or loopback http://127.0.0.1 / http://localhost.",
+    "Origin must use https:// (paymos.io, *.paymos.io, or loopback) or loopback http://127.0.0.1 / http://localhost.",
   );
 }
 

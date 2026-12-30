@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runInstallSecret, type DeliveryRuntime } from "../src/install-secret.js";
+import { validateOrigin } from "../src/oauth-session.js";
 
 vi.mock("node:fs", async importOriginal => {
   const fs = await importOriginal<typeof import("node:fs")>();
@@ -279,6 +280,30 @@ describe("paymos install-secret", process.platform === "win32" ? { timeout: 25_0
     await expect(runInstallSecret(["--prepare", "--file", envFile, "--merchant-id", merchant,
       "--environment", "sandbox", "--operation-id", operation, "--origin", "http://evil.paymos.io"], f.runtime))
       .rejects.toThrow(/^delivery_arguments:/);
+
+    for (const externalOrigin of [
+      "https://attacker.example",
+      "https://evilpaymos.io",
+      "https://paymos.io.evil.example",
+    ]) {
+      expect(() => validateOrigin(externalOrigin)).toThrow(/^invalid_origin:/);
+      const externalFixture = fixture();
+      await expect(runInstallSecret(["--prepare", "--file", envFile, "--merchant-id", merchant,
+        "--environment", "sandbox", "--operation-id", operation, "--origin", externalOrigin], externalFixture.runtime))
+        .rejects.toThrow(/^delivery_arguments:/);
+      expect(existsSync(externalFixture.stateDir)).toBe(false);
+      expect(externalFixture.fetch).not.toHaveBeenCalled();
+
+      const externalEnvRuntime: DeliveryRuntime = {
+        ...externalFixture.runtime,
+        env: { PAYMOS_MCP_ORIGIN: externalOrigin },
+      };
+      await expect(runInstallSecret(["--prepare", "--file", envFile, "--merchant-id", merchant,
+        "--environment", "sandbox", "--operation-id", operation], externalEnvRuntime))
+        .rejects.toThrow(/^delivery_arguments:/);
+      expect(existsSync(externalFixture.stateDir)).toBe(false);
+      expect(externalFixture.fetch).not.toHaveBeenCalled();
+    }
   });
 
   it("validates the local target before the request and leaves a good preparation usable", async () => {

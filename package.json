@@ -1,7 +1,7 @@
 {
   "name": "@paymos/mcp",
   "mcpName": "io.paymos/mcp",
-  "version": "1.16.0",
+  "version": "1.16.1",
   "description": "Official Paymos MCP server and multi-AI plugin wrapper (Claude Code, OpenAI Codex, Antigravity, Gemini CLI, GitHub Copilot CLI, Cursor, Agent Skills): remote OAuth 2.1 Merchant MCP with 192 workspace and Sandbox tools, plus local stdio bridge with offline docs, integration advisor, and key-based Sandbox.",
   "keywords": [
     "paymos",
@@ -71,7 +71,7 @@
     "tsup": "8.5.0",
     "typescript": "^5.8.0",
     "vitest": "^4.1.12",
-    "vite": "^6.4.5"
+    "vite": "^6.4.6"
   },
   "publishConfig": {
     "access": "public",

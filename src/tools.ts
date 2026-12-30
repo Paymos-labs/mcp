@@ -377,26 +377,31 @@ export function registerTools(server: McpServer, gateway: PaymosGateway): void {
           .number()
           .int()
           .min(0)
+          .max(Number.MAX_SAFE_INTEGER)
           .optional()
           .describe("Max age of the t= timestamp (default 300); older headers are rejected as expired"),
       },
     },
-    async ({ payload, signature_header, secret, tolerance_seconds }) => {
-      const effectiveSecret = secret ?? gateway.webhookSecret();
-      if (effectiveSecret === undefined) {
-        return textJson({ valid: false, reason: "missing_secret" });
-      }
-      const verifier = new WebhookVerifier(
-        effectiveSecret,
-        tolerance_seconds === undefined ? 300 : tolerance_seconds,
-      );
-      try {
-        verifier.assertValid(signature_header, payload);
-        return textJson({ valid: true });
-      } catch (error) {
-        if (error instanceof TimestampSkewError) return textJson({ valid: false, reason: "expired" });
-        return textJson({ valid: false, reason: "bad_signature" });
-      }
-    },
+    async ({ payload, signature_header, secret, tolerance_seconds }) =>
+      guarded(async () => {
+        const trimmedArg = typeof secret === "string" ? secret.trim() : "";
+        const configuredSecret = gateway.webhookSecret();
+        const trimmedConfigured = typeof configuredSecret === "string" ? configuredSecret.trim() : "";
+        const effectiveSecret = trimmedArg !== "" ? trimmedArg : trimmedConfigured;
+        if (effectiveSecret === "") {
+          return textJson({ valid: false, reason: "missing_secret" });
+        }
+        const verifier = new WebhookVerifier(
+          effectiveSecret,
+          tolerance_seconds === undefined ? 300 : tolerance_seconds,
+        );
+        try {
+          verifier.assertValid(signature_header, payload);
+          return textJson({ valid: true });
+        } catch (error) {
+          if (error instanceof TimestampSkewError) return textJson({ valid: false, reason: "expired" });
+          return textJson({ valid: false, reason: "bad_signature" });
+        }
+      }),
   );
 }

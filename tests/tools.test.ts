@@ -316,4 +316,66 @@ describe("verify_webhook_signature (local, no API call)", () => {
     });
     expect(outcome).toEqual({ valid: true });
   });
+
+  it("treats empty or whitespace-only secret as unset without throwing TypeError (R5-A8-05)", async () => {
+    // No configured secret: empty and whitespace-only secret return missing_secret
+    const unconfiguredClient = await connect(gateway());
+    for (const blankSecret of ["", "   ", "\t\n"]) {
+      const result = await unconfiguredClient.callTool({
+        name: "verify_webhook_signature",
+        arguments: {
+          payload,
+          signature_header: signedHeader(Math.floor(Date.now() / 1000)),
+          secret: blankSecret,
+        },
+      });
+      expect(result.isError).toBeUndefined();
+      expect(jsonContent(result)).toEqual({ valid: false, reason: "missing_secret" });
+    }
+
+    // Whitespace-only configured secret also returns missing_secret
+    const blankEnvClient = await connect(gateway("   "));
+    const blankEnvResult = await blankEnvClient.callTool({
+      name: "verify_webhook_signature",
+      arguments: {
+        payload,
+        signature_header: signedHeader(Math.floor(Date.now() / 1000)),
+      },
+    });
+    expect(blankEnvResult.isError).toBeUndefined();
+    expect(jsonContent(blankEnvResult)).toEqual({ valid: false, reason: "missing_secret" });
+
+    // Configured secret present: empty or whitespace-only secret arg falls back to configured secret
+    const configuredClient = await connect(gateway(secret));
+    const ts = Math.floor(Date.now() / 1000);
+    for (const blankSecret of ["", "   "]) {
+      const outcome = await verify(configuredClient, {
+        payload,
+        signature_header: signedHeader(ts),
+        secret: blankSecret,
+      });
+      expect(outcome).toEqual({ valid: true });
+    }
+
+    // Trims surrounding whitespace on explicit secret
+    const trimmedOutcome = await verify(unconfiguredClient, {
+      payload,
+      signature_header: signedHeader(ts),
+      secret: `  ${secret}  `,
+    });
+    expect(trimmedOutcome).toEqual({ valid: true });
+  });
+
+  it("rejects tolerance_seconds above Number.MAX_SAFE_INTEGER cleanly without uncaught TypeError (R5-A8-05)", async () => {
+    const client = await connect(gateway(secret));
+    const result = await client.callTool({
+      name: "verify_webhook_signature",
+      arguments: {
+        payload,
+        signature_header: signedHeader(Math.floor(Date.now() / 1000)),
+        tolerance_seconds: 1e20,
+      },
+    });
+    expect(result.isError).toBe(true);
+  });
 });

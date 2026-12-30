@@ -107,8 +107,17 @@ afterEach(() => {
 describe("oauth-session", process.platform === "win32" ? { timeout: 25_000 } : {}, () => {
   it("validates allowed origins and rejects cleartext/userinfo/query/hash/path", () => {
     expect(validateOrigin()).toBe("https://app.paymos.io");
+    expect(validateOrigin("https://paymos.io")).toBe("https://paymos.io");
+    expect(validateOrigin("https://paymos.io/")).toBe("https://paymos.io");
+    expect(validateOrigin("https://APP.PAYMOS.IO")).toBe("https://app.paymos.io");
     expect(validateOrigin("https://dev-local.paymos.io")).toBe("https://dev-local.paymos.io");
     expect(validateOrigin("https://dev-local.paymos.io/")).toBe("https://dev-local.paymos.io");
+    expect(validateOrigin("https://a.b-1.paymos.io")).toBe("https://a.b-1.paymos.io");
+    expect(validateOrigin("https://127.0.0.1")).toBe("https://127.0.0.1");
+    expect(validateOrigin("https://127.0.0.1:5001")).toBe("https://127.0.0.1:5001");
+    expect(validateOrigin("https://localhost:5001/")).toBe("https://localhost:5001");
+    expect(validateOrigin("https://[::1]")).toBe("https://[::1]");
+    expect(validateOrigin("https://[::1]:5001/")).toBe("https://[::1]:5001");
     expect(validateOrigin("http://127.0.0.1:5000")).toBe("http://127.0.0.1:5000");
     expect(validateOrigin("http://localhost:8080/")).toBe("http://localhost:8080");
 
@@ -118,13 +127,39 @@ describe("oauth-session", process.platform === "win32" ? { timeout: 25_000 } : {
       "http://evil.paymos.io",
       "http://127.0.0.1.evil.test",
       "http://[::1]:5000",
+      "https://attacker.example",
+      "https://evilpaymos.io",
+      "https://paymos.io.evil.example",
+      "https://app.paymos.io.evil.example",
+      "https://paymos.io.",
+      "https://app.paymos.io.",
+      "https://.paymos.io",
+      "https://..paymos.io",
+      "https://a..b.paymos.io",
+      "https://-app.paymos.io",
+      "https://app-.paymos.io",
+      "https://app_1.paymos.io",
+      "https://" + "a".repeat(64) + ".paymos.io",
+      "https:app.paymos.io",
+      "http:127.0.0.1",
+      "https://paymos.io@attacker.example",
       "https://user:pass@app.paymos.io",
       "https://@app.paymos.io",
+      "https://app%2epaymos.io",
+      "https://127.1",
+      "https://0x7f000001",
+      "https://[0:0:0:0:0:0:0:1]",
       "https://app.paymos.io?a=1",
       "https://app.paymos.io#frag",
       "https://app.paymos.io/connect/merchant-mcp",
+      "https://app.paymos.io/.",
+      "https://app.paymos.io/..",
       "https://app.paymos.io:0",
       "https://app.paymos.io:080",
+      "https://app.paymos.io:",
+      "https://[::1]:0",
+      "https://[::1]:080",
+      "https://app.paymos.io\\@attacker.example",
       "javascript:alert(1)",
       "ftp://app.paymos.io",
       " https://app.paymos.io",

@@ -403,6 +403,24 @@ describe("paymos unified auth", process.platform === "win32" ? { timeout: 25_000
       .rejects.toThrow(/^invalid_origin:/);
     expect(existsSync(defaultConfigPath("codex", f.env, f.context))).toBe(false);
 
+    // Non-Paymos HTTPS /connect/merchant-mcp entries must raise configuration_conflict instead of
+    // being treated as legacy Paymos entries and overwritten.
+    for (const foreignOrigin of ["https://attacker.example", "https://evilpaymos.io", "https://paymos.io.evil.example"]) {
+      const foreignMerchantPath = defaultConfigPath("windsurf", f.env, f.context);
+      const foreignMerchantConfig = JSON.stringify({
+        mcpServers: { paymos: { type: "http", url: `${foreignOrigin}/connect/merchant-mcp` } },
+      });
+      save(foreignMerchantPath, foreignMerchantConfig);
+      await expect(runAuth(["--client", "windsurf", "--no-login"], f.env, f.io, f.context, oauth.hooks))
+        .rejects.toThrow(/^configuration_conflict:/);
+      expect(readFileSync(foreignMerchantPath, "utf8")).toBe(foreignMerchantConfig);
+
+      await expect(runAuth(["--client", "codex", "--origin", foreignOrigin, "--no-login"], f.env, f.io, f.context))
+        .rejects.toThrow(/^invalid_origin:/);
+    }
+    expect(oauth.getLoginCount()).toBe(0);
+    expect(existsSync(defaultConfigPath("codex", f.env, f.context))).toBe(false);
+
     // Cancelled browser consent leaves config untouched and returns 130.
     const cancelPath = defaultConfigPath("antigravity", f.env, f.context);
     save(cancelPath, '{"mcpServers":{}}');

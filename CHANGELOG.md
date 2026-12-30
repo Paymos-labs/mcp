@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.16.1] - 2026-12-30
+
+- fix(plugins,release): unblock WISECP autorelease, restore php-sdk PHP 7.4 compat, and fix MCP/Rust/PrestaShop/Magento2 CI
+- fix(core,web,infra): harden scanners, ledger locks, authz, PublicWeb, Blazor, deploy & MCP (Waves 1-10 + widget/refund fixes)
+
 ## [1.16.0] - 2026-12-27
 
 - feat(merchant-api): add discovery, rates, payout estimate/controls, project payment window, SDK/MCP/docs/Elsa parity

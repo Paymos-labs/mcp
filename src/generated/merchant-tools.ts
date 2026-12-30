@@ -4865,7 +4865,7 @@ export const MERCHANT_TOOLS: readonly MerchantToolDefinition[] = [
   },
   {
     "name": "merchant_initialize_project_widget",
-    "description": "Initialize checkout appearance. The default form type is classic. Supports allowed_origins (up to 10 origins, or legacy allowed_origin) and allow_open_amount.",
+    "description": "Initialize checkout appearance for a legacy project without a widget. Newly created projects already have a default widget and return widget_already_initialized — use merchant_update_project_widget instead. The default form type is classic. Supports allowed_origins (up to 10 origins, or legacy allowed_origin) and allow_open_amount.",
     "inputSchema": {
       "type": "object",
       "properties": {
